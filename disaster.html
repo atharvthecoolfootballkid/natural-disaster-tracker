@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color"
+      content="#07111f">
+
+<link rel="icon"
+      type="image/png"
+      href="logo.png">
+
+<link rel="apple-touch-icon"
+      href="logo.png">
+
+<link rel="manifest"
+      href="manifest.json">
+
+<title>
+Disaster Safety
+</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+
+    margin: 0;
+    padding: 0;
+
+    min-height: 100%;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        #07111f;
+
+    color:
+        white;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+
+/* HEADER */
+
+header {
+
+    background:
+        linear-gradient(
+            135deg,
+            #07111f,
+            #0d2944
+        );
+
+    padding:
+        20px 15px;
+
+    text-align:
+        center;
+
+    border-bottom:
+        1px solid #29445d;
+}
+
+.logo {
+
+    width:
+        75px;
+
+    height:
+        75px;
+
+    object-fit:
+        cover;
+
+    border-radius:
+        20px;
+
+    display:
+        block;
+
+    margin:
+        0 auto 10px;
+}
+
+.app-name {
+
+    font-size:
+        22px;
+
+    font-weight:
+        bold;
+}
+
+
+/* MAIN */
+
+main {
+
+    max-width:
+        900px;
+
+    margin:
+        auto;
+
+    padding:
+        20px 15px 40px;
+}
+
+
+/* BACK BUTTON */
+
+.back-button {
+
+    display:
+        inline-block;
+
+    margin-bottom:
+        20px;
+
+    padding:
+        10px 15px;
+
+    border:
+        1px solid #355873;
+
+    border-radius:
+        9px;
+
+    background:
+        #132b42;
+
+    color:
+        white;
+
+    text-decoration:
+        none;
+
+    font-size:
+        13px;
+}
+
+.back-button:hover {
+
+    background:
+        #1e4565;
+}
+
+
+/* HERO */
+
+.hero {
+
+    text-align:
+        center;
+
+    padding:
+        20px 10px 25px;
+}
+
+.hero-icon {
+
+    font-size:
+        75px;
+
+    margin-bottom:
+        10px;
+}
+
+.hero h1 {
+
+    margin:
+        0;
+
+    font-size:
+        32px;
+}
+
+.hero p {
+
+    color:
+        #a9bfd2;
+
+    line-height:
+        1.6;
+
+    max-width:
+        650px;
+
+    margin:
+        10px auto;
+}
+
+
+/* WARNING */
+
+.warning {
+
+    background:
+        #3b2510;
+
+    border:
+        1px solid #a56d26;
+
+    border-radius:
+        13px;
+
+    padding:
+        15px;
+
+    margin-bottom:
+        18px;
+
+    line-height:
+        1.5;
+}
+
+
+/* SAFETY CARDS */
+
+.safety-card {
+
+    background:
+        #0d2034;
+
+    border:
+        1px solid #29455d;
+
+    border-radius:
+        15px;
+
+    padding:
+        20px;
+
+    margin-bottom:
+        15px;
+}
+
+.safety-card h2 {
+
+    margin-top:
+        0;
+
+    font-size:
+        21px;
+}
+
+.safety-card ul {
+
+    padding-left:
+        22px;
+
+    color:
+        #c1d1de;
+
+    line-height:
+        1.7;
+}
+
+.safety-card li {
+
+    margin-bottom:
+        8px;
+}
+
+
+/* DO NOT */
+
+.do-not {
+
+    background:
+        #341719;
+
+    border:
+        1px solid #80363a;
+}
+
+
+/* EMERGENCY */
+
+.emergency {
+
+    background:
+        #132f27;
+
+    border:
+        1px solid #2d775f;
+}
+
+
+/* FOOTER */
+
+footer {
+
+    text-align:
+        center;
+
+    padding:
+        25px;
+
+    background:
+        #050d17;
+
+    color:
+        #70879b;
+
+    font-size:
+        11px;
+
+    line-height:
+        1.6;
+}
+
+
+/* MOBILE */
+
+@media
+(max-width:600px) {
+
+    .hero h1 {
+
+        font-size:
+            27px;
+    }
+
+    .hero-icon {
+
+        font-size:
+            65px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<img
+    src="logo.png"
+    class="logo"
+    alt="Natural Disaster Tracker"
+>
+
+<div class="app-name">
+    Natural Disaster Tracker
+</div>
+
+</header>
+
+
+<main>
+
+
+<a
+    href="index.html"
+    class="back-button"
+>
+    ← Back to Tracker
+</a>
+
+
+<div class="hero">
+
+<div
+    class="hero-icon"
+    id="disasterIcon"
+>
+    🚨
+</div>
+
+<h1 id="disasterTitle">
+    Disaster Safety
+</h1>
+
+<p id="disasterDescription">
+    Important safety information.
+</p>
+
+</div>
+
+
+<div class="warning">
+
+<strong>
+⚠️ Important:
+</strong>
+
+If an official emergency warning or
+evacuation order has been issued,
+follow the instructions of local
+emergency authorities.
+
+</div>
+
+
+<div class="safety-card">
+
+<h2>
+🛡️ Before
+</h2>
+
+<ul id="beforeList">
+</ul>
+
+</div>
+
+
+<div class="safety-card">
+
+<h2>
+🚨 During
+</h2>
+
+<ul id="duringList">
+</ul>
+
+</div>
+
+
+<div class="safety-card">
+
+<h2>
+🏠 After
+</h2>
+
+<ul id="afterList">
+</ul>
+
+</div>
+
+
+<div class="safety-card do-not">
+
+<h2>
+❌ Things To Avoid
+</h2>
+
+<ul id="avoidList">
+</ul>
+
+</div>
+
+
+<div class="safety-card emergency">
+
+<h2>
+📞 If You Are In Immediate Danger
+</h2>
+
+<ul>
+
+<li>
+Move to a safer location if you can do so safely.
+</li>
+
+<li>
+Follow official emergency instructions.
+</li>
+
+<li>
+Tell a trusted adult or responsible person what is happening.
+</li>
+
+<li>
+Use your local emergency services when appropriate.
+</li>
+
+</ul>
+
+</div>
+
+
+</main>
+
+
+<footer>
+
+Natural Disaster Tracker
+
+<br>
+
+Safety information is general guidance
+and does not replace instructions from
+local emergency authorities.
+
+</footer>
+
+
+<script>
+
+
+/* =====================================================
+DISASTER INFORMATION
+===================================================== */
+
+const disasters = {
+
+
+earthquake: {
+
+icon:
+"🔴",
+
+title:
+"Earthquake Safety",
+
+description:
+"Earthquakes can happen suddenly. Knowing where to take shelter can help you respond quickly.",
+
+before: [
+
+"Identify safer places indoors, such as under a sturdy table or desk.",
+
+"Keep heavy objects away from places where people sit or sleep.",
+
+"Practice the basic earthquake safety response with your household.",
+
+"Know how to leave the building safely after shaking stops."
+
+],
+
+during: [
+
+"Drop, Cover, and Hold On.",
+
+"Protect your head and neck.",
+
+"Stay away from windows, glass and objects that could fall.",
+
+"If you are indoors, stay indoors until the shaking stops and it is safe to leave.",
+
+"If you are outside, move away from buildings, trees, power lines and other hazards.",
+
+"If you are in a vehicle, stop in a safe location away from hazards and remain inside until the shaking stops."
+
+],
+
+after: [
+
+"Check yourself and people around you for injuries.",
+
+"Expect possible aftershocks.",
+
+"Leave damaged buildings if authorities say it is safe to do so.",
+
+"Follow official emergency information.",
+
+"Do not enter seriously damaged buildings."
+
+],
+
+avoid: [
+
+"Do not run outside while strong shaking is happening.",
+
+"Do not stand near windows.",
+
+"Do not use elevators during an earthquake.",
+
+"Do not return to a damaged building until authorities say it is safe."
+
+]
+
+},
+
+
+flood: {
+
+icon:
+"🌊",
+
+title:
+"Flood Safety",
+
+description:
+"Floodwater can move quickly and can hide dangerous objects, holes and damaged roads.",
+
+before: [
+
+"Follow local flood watches and warnings.",
+
+"Know the safest higher ground or evacuation route in your area.",
+
+"Keep important emergency supplies accessible.",
+
+"Listen to local authorities for evacuation instructions."
+
+],
+
+during: [
+
+"Move to higher ground when instructed or when flooding threatens your location.",
+
+"Stay away from moving floodwater.",
+
+"Never walk or drive through flooded roads.",
+
+"Follow evacuation instructions from authorities.",
+
+"Stay indoors and on higher levels when authorities advise you to shelter there.",
+
+"Keep away from electrical equipment that has been exposed to water."
+
+],
+
+after: [
+
+"Return only when authorities say it is safe.",
+
+"Stay away from floodwater and damaged roads.",
+
+"Be careful around damaged buildings and electrical hazards.",
+
+"Follow official instructions about drinking water and cleanup.",
+
+"Tell a trusted adult about dangerous damage you see."
+
+],
+
+avoid: [
+
+"Never attempt to swim through moving floodwater.",
+
+"Never drive around a road closure or barricade.",
+
+"Do not touch electrical equipment while standing in water.",
+
+"Do not assume shallow-looking water is safe."
+
+]
+
+},
+
+
+volcano: {
+
+icon:
+"🌋",
+
+title:
+"Volcano Safety",
+
+description:
+"Volcanic hazards can include ash, falling rocks, lava, gases and fast-moving flows.",
+
+before: [
+
+"Learn whether your area is inside a volcanic hazard zone.",
+
+"Know evacuation routes and official emergency information sources.",
+
+"Keep protective supplies available if recommended by local authorities.",
+
+"Know where you would go if an evacuation order is issued."
+
+],
+
+during: [
+
+"Follow evacuation orders immediately.",
+
+"Stay away from restricted volcanic areas.",
+
+"If ash is falling, stay indoors when authorities recommend sheltering.",
+
+"Keep windows and doors closed during heavy ashfall.",
+
+"Protect your breathing as directed by official health guidance.",
+
+"Follow instructions from emergency authorities."
+
+],
+
+after: [
+
+"Return only when authorities say it is safe.",
+
+"Continue monitoring official volcanic information.",
+
+"Be careful around ash-covered surfaces and damaged structures.",
+
+"Follow local guidance for cleaning volcanic ash.",
+
+"Keep away from restricted areas."
+
+],
+
+avoid: [
+
+"Do not approach an active volcano.",
+
+"Do not ignore evacuation orders.",
+
+"Do not drive through dangerous ash conditions unless authorities say it is safe.",
+
+"Do not enter restricted zones."
+
+]
+
+},
+
+
+storm: {
+
+icon:
+"🌪️",
+
+title:
+"Severe Storm Safety",
+
+description:
+"Severe storms can bring strong winds, lightning, heavy rain, hail and other hazards.",
+
+before: [
+
+"Monitor official weather warnings.",
+
+"Know where the safest shelter is in your building.",
+
+"Bring loose outdoor objects inside when advised.",
+
+"Keep away from windows during severe weather."
+
+],
+
+during: [
+
+"Move indoors when severe weather approaches.",
+
+"Stay away from windows and glass.",
+
+"Follow official warnings and instructions.",
+
+"During lightning, remain indoors when possible.",
+
+"Do not shelter beneath isolated trees during thunderstorms.",
+
+"If authorities issue an evacuation order, follow it."
+
+],
+
+after: [
+
+"Watch for downed power lines and damaged structures.",
+
+"Stay away from flooded roads.",
+
+"Report dangerous hazards to the appropriate authorities.",
+
+"Continue following official weather information."
+
+],
+
+avoid: [
+
+"Do not go outside to watch a dangerous storm.",
+
+"Do not touch downed power lines.",
+
+"Do not drive through flooded roads.",
+
+"Do not ignore official warnings."
+
+]
+
+},
+
+
+wildfire: {
+
+icon:
+"🔥",
+
+title:
+"Wildfire Safety",
+
+description:
+"Wildfires can spread quickly and produce dangerous smoke and heat.",
+
+before: [
+
+"Know your area's wildfire evacuation routes.",
+
+"Keep emergency supplies ready.",
+
+"Monitor official wildfire information.",
+
+"Know where your household would go if evacuation is required."
+
+],
+
+during: [
+
+"Leave immediately if authorities issue an evacuation order.",
+
+"Follow designated evacuation routes.",
+
+"Move away from the fire and smoke.",
+
+"Stay indoors with windows and doors closed when authorities recommend sheltering from smoke.",
+
+"Follow official air-quality and evacuation guidance.",
+
+"Tell a trusted adult if you are unsure what to do."
+
+],
+
+after: [
+
+"Return only when authorities say it is safe.",
+
+"Stay away from burned or damaged areas.",
+
+"Watch for hot, unstable or dangerous areas.",
+
+"Continue following official information."
+
+],
+
+avoid: [
+
+"Do not ignore evacuation orders.",
+
+"Do not attempt to drive through flames or heavy smoke.",
+
+"Do not enter closed areas.",
+
+"Do not approach a wildfire to take photos."
+
+]
+
+},
+
+
+landslide: {
+
+icon:
+"🏔️",
+
+title:
+"Landslide Safety",
+
+description:
+"Landslides can happen quickly, especially after heavy rain, earthquakes or changes to slopes.",
+
+before: [
+
+"Learn whether your area has known landslide risks.",
+
+"Pay attention to official warnings after heavy rain.",
+
+"Know safer routes away from steep slopes.",
+
+"Watch for changes in the ground or structures."
+
+],
+
+during: [
+
+"Move away from the path of the landslide if you can do so safely.",
+
+"Follow evacuation instructions.",
+
+"Stay away from steep slopes and unstable ground.",
+
+"Watch for additional landslides.",
+
+"If you are inside a building threatened by a landslide, follow official evacuation instructions."
+
+],
+
+after: [
+
+"Stay away from the affected area.",
+
+"Be alert for additional landslides.",
+
+"Do not enter damaged buildings unless authorities say it is safe.",
+
+"Report dangerous conditions to appropriate authorities.",
+
+"Follow official instructions."
+
+],
+
+avoid: [
+
+"Do not approach an active landslide.",
+
+"Do not cross unstable ground.",
+
+"Do not return to an evacuated area without permission.",
+
+"Do not stand below unstable slopes."
+
+]
+
+}
+
+};
+
+
+/* =====================================================
+GET TYPE
+===================================================== */
+
+const params =
+new URLSearchParams(
+window.location.search
+);
+
+const type =
+params.get("type") ||
+"earthquake";
+
+
+const disaster =
+disasters[type] ||
+disasters.earthquake;
+
+
+/* =====================================================
+SET PAGE
+===================================================== */
+
+document.getElementById(
+"disasterIcon"
+).textContent =
+disaster.icon;
+
+
+document.getElementById(
+"disasterTitle"
+).textContent =
+disaster.title;
+
+
+document.getElementById(
+"disasterDescription"
+).textContent =
+disaster.description;
+
+
+/* =====================================================
+LIST FUNCTION
+===================================================== */
+
+function fillList(
+id,
+items
+) {
+
+const list =
+document.getElementById(id);
+
+list.innerHTML = "";
+
+items.forEach(
+item => {
+
+const li =
+document.createElement(
+"li"
+);
+
+li.textContent =
+item;
+
+list.appendChild(
+li
+);
+
+});
+
+}
+
+
+/* =====================================================
+FILL CONTENT
+===================================================== */
+
+fillList(
+"beforeList",
+disaster.before
+);
+
+fillList(
+"duringList",
+disaster.during
+);
+
+fillList(
+"afterList",
+disaster.after
+);
+
+fillList(
+"avoidList",
+disaster.avoid
+);
+
+</script>
+
+</body>
+
+</html>
