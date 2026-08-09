@@ -3,21 +3,27 @@
 <head>
   <meta charset="UTF-8">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-  <meta name="theme-color" content="#07111f">
+  <meta name="theme-color"
+        content="#07111f">
 
-  <!-- Website / browser icon -->
-  <link rel="icon" type="image/png" href="logo.png">
+  <meta name="apple-mobile-web-app-capable"
+        content="yes">
 
-  <!-- Phone home-screen icon -->
-  <link rel="apple-touch-icon" href="logo.png">
+  <meta name="apple-mobile-web-app-status-bar-style"
+        content="black-translucent">
 
-  <!-- Web app information -->
-  <link rel="manifest" href="manifest.json">
+  <link rel="icon"
+        type="image/png"
+        href="logo.png">
+
+  <link rel="apple-touch-icon"
+        href="logo.png">
+
+  <link rel="manifest"
+        href="manifest.json">
 
   <title>Natural Disaster Tracker</title>
 
@@ -38,7 +44,7 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       font-family: Arial, Helvetica, sans-serif;
       background: #07111f;
       color: white;
@@ -48,6 +54,10 @@
       overflow-x: hidden;
     }
 
+    /* =========================
+       HEADER
+       ========================= */
+
     header {
       background:
         linear-gradient(
@@ -56,7 +66,7 @@
           #0d2944
         );
 
-      padding: 18px 15px;
+      padding: 20px 15px;
       text-align: center;
 
       border-bottom:
@@ -64,41 +74,53 @@
     }
 
     .logo {
-      width: 90px;
-      height: 90px;
+      width: 92px;
+      height: 92px;
+
       object-fit: cover;
 
       border-radius: 22px;
 
       display: block;
+
       margin: 0 auto 12px;
 
       box-shadow:
-        0 8px 30px rgba(0,0,0,0.5);
+        0 8px 30px rgba(0, 0, 0, 0.55);
     }
 
     h1 {
       margin: 0;
-      font-size: 27px;
+
+      font-size: 28px;
+
+      letter-spacing: 0.3px;
     }
 
     .subtitle {
       margin-top: 7px;
+
       color: #a9bfd2;
+
       font-size: 14px;
     }
 
     .live {
       display: inline-flex;
+
       align-items: center;
+
       gap: 7px;
 
-      margin-top: 10px;
+      margin-top: 11px;
+
+      padding: 6px 11px;
 
       background: #102a40;
-      border: 1px solid #31536e;
 
-      padding: 6px 10px;
+      border:
+        1px solid #31536e;
+
       border-radius: 20px;
 
       font-size: 12px;
@@ -107,16 +129,24 @@
     .live-dot {
       width: 8px;
       height: 8px;
+
       background: #38e27b;
+
       border-radius: 50%;
 
       box-shadow:
         0 0 10px #38e27b;
     }
 
+    /* =========================
+       BUTTONS
+       ========================= */
+
     .controls {
       display: flex;
+
       flex-wrap: wrap;
+
       gap: 8px;
 
       padding: 12px;
@@ -128,9 +158,11 @@
     }
 
     button {
-      border: 1px solid #355873;
+      border:
+        1px solid #355873;
 
       background: #132b42;
+
       color: white;
 
       padding: 10px 13px;
@@ -141,18 +173,27 @@
 
       cursor: pointer;
 
-      transition: 0.2s;
+      transition:
+        background 0.2s,
+        transform 0.2s;
     }
 
     button:hover {
       background: #1e4565;
-      transform: translateY(-1px);
+
+      transform:
+        translateY(-1px);
     }
 
     button.active {
       background: #23628e;
+
       border-color: #5fa9df;
     }
+
+    /* =========================
+       STATUS
+       ========================= */
 
     #status {
       background: #071522;
@@ -167,15 +208,74 @@
         1px solid #1c3449;
     }
 
+    /* =========================
+       STATISTICS
+       ========================= */
+
+    .stats {
+      display: grid;
+
+      grid-template-columns:
+        repeat(
+          auto-fit,
+          minmax(150px, 1fr)
+        );
+
+      gap: 10px;
+
+      padding: 12px;
+
+      background: #07111f;
+    }
+
+    .stat {
+      background: #0d2034;
+
+      border:
+        1px solid #29455d;
+
+      border-radius: 10px;
+
+      padding: 13px;
+
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 24px;
+
+      font-weight: bold;
+    }
+
+    .stat-label {
+      color: #91aabd;
+
+      font-size: 12px;
+
+      margin-top: 4px;
+    }
+
+    /* =========================
+       MAP
+       ========================= */
+
     #map {
       width: 100%;
+
       height: 65vh;
+
       min-height: 450px;
     }
 
+    /* =========================
+       LEGEND
+       ========================= */
+
     .legend {
       display: flex;
+
       flex-wrap: wrap;
+
       gap: 15px;
 
       padding: 12px;
@@ -187,13 +287,17 @@
 
     .legend-item {
       display: flex;
+
       align-items: center;
+
       gap: 6px;
     }
 
     .dot {
       width: 11px;
+
       height: 11px;
+
       border-radius: 50%;
     }
 
@@ -225,42 +329,48 @@
       background: white;
     }
 
-    .stats {
-      display: grid;
+    /* =========================
+       POPUPS
+       ========================= */
 
-      grid-template-columns:
-        repeat(auto-fit, minmax(150px, 1fr));
+    .leaflet-popup-content {
+      color: #111;
 
-      gap: 10px;
+      font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
 
-      padding: 12px;
-
-      background: #07111f;
+      max-width: 280px;
     }
 
-    .stat {
-      background: #0d2034;
+    .popup-title {
+      font-size: 16px;
 
-      border:
-        1px solid #29455d;
-
-      border-radius: 10px;
-
-      padding: 13px;
-
-      text-align: center;
-    }
-
-    .stat-number {
-      font-size: 24px;
       font-weight: bold;
+
+      margin-bottom: 8px;
     }
 
-    .stat-label {
-      color: #91aabd;
-      font-size: 12px;
-      margin-top: 4px;
+    .popup-type {
+      font-weight: bold;
+
+      margin-bottom: 8px;
     }
+
+    .popup-source {
+      margin-top: 10px;
+
+      font-size: 11px;
+    }
+
+    .popup-source a {
+      color: #1769aa;
+    }
+
+    /* =========================
+       FOOTER
+       ========================= */
 
     footer {
       padding: 22px;
@@ -274,30 +384,9 @@
       background: #050d17;
     }
 
-    .leaflet-popup-content {
-      color: #111;
-      font-family: Arial, sans-serif;
-    }
-
-    .popup-title {
-      font-size: 16px;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    .popup-type {
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    .popup-source {
-      margin-top: 10px;
-      font-size: 11px;
-    }
-
-    .popup-source a {
-      color: #1769aa;
-    }
+    /* =========================
+       MOBILE
+       ========================= */
 
     @media (max-width: 600px) {
 
@@ -306,17 +395,19 @@
       }
 
       .logo {
-        width: 75px;
-        height: 75px;
+        width: 76px;
+        height: 76px;
       }
 
       #map {
         height: 60vh;
+
         min-height: 400px;
       }
 
       button {
         font-size: 12px;
+
         padding: 9px 10px;
       }
     }
@@ -324,7 +415,12 @@
   </style>
 </head>
 
+
 <body>
+
+<!-- =========================
+     HEADER
+     ========================= -->
 
 <header>
 
@@ -343,12 +439,19 @@
   </div>
 
   <div class="live">
+
     <span class="live-dot"></span>
+
     LIVE DATA
+
   </div>
 
 </header>
 
+
+<!-- =========================
+     FILTER BUTTONS
+     ========================= -->
 
 <div class="controls">
 
@@ -359,41 +462,64 @@
     🌍 All
   </button>
 
-  <button onclick="loadEarthquakes()">
+  <button
+    onclick="loadEarthquakes()"
+  >
     🔴 Earthquakes
   </button>
 
-  <button onclick="loadCategory('volcanoes')">
+  <button
+    onclick="loadCategory('volcanoes')"
+  >
     🌋 Volcanoes
   </button>
 
-  <button onclick="loadCategory('floods')">
+  <button
+    onclick="loadCategory('floods')"
+  >
     🌊 Floods
   </button>
 
-  <button onclick="loadCategory('severeStorms')">
+  <button
+    onclick="loadCategory('severeStorms')"
+  >
     🌪️ Storms
   </button>
 
-  <button onclick="loadCategory('wildfires')">
+  <button
+    onclick="loadCategory('wildfires')"
+  >
     🔥 Wildfires
   </button>
 
-  <button onclick="loadCategory('landslides')">
+  <button
+    onclick="loadCategory('landslides')"
+  >
     🏔️ Landslides
   </button>
 
 </div>
 
 
+<!-- =========================
+     STATUS
+     ========================= -->
+
 <div id="status">
+
   Connecting to official live data...
+
 </div>
 
+
+<!-- =========================
+     STATISTICS
+     ========================= -->
 
 <div class="stats">
 
   <div class="stat">
+
     <div
       class="stat-number"
       id="earthquakeCount"
@@ -404,9 +530,12 @@
     <div class="stat-label">
       Earthquakes
     </div>
+
   </div>
 
+
   <div class="stat">
+
     <div
       class="stat-number"
       id="disasterCount"
@@ -417,9 +546,12 @@
     <div class="stat-label">
       Other Events
     </div>
+
   </div>
 
+
   <div class="stat">
+
     <div
       class="stat-number"
       id="totalCount"
@@ -430,63 +562,101 @@
     <div class="stat-label">
       Total Events
     </div>
+
   </div>
 
 </div>
 
+
+<!-- =========================
+     WORLD MAP
+     ========================= -->
 
 <div id="map"></div>
 
 
+<!-- =========================
+     MAP LEGEND
+     ========================= -->
+
 <div class="legend">
 
   <div class="legend-item">
+
     <span class="dot red"></span>
+
     Earthquake
+
   </div>
 
+
   <div class="legend-item">
+
     <span class="dot orange"></span>
+
     Volcano
+
   </div>
 
+
   <div class="legend-item">
+
     <span class="dot blue"></span>
+
     Flood
+
   </div>
 
+
   <div class="legend-item">
+
     <span class="dot purple"></span>
+
     Storm
+
   </div>
 
+
   <div class="legend-item">
+
     <span class="dot yellow"></span>
+
     Wildfire
+
   </div>
 
+
   <div class="legend-item">
+
     <span class="dot brown"></span>
+
     Landslide
+
   </div>
 
 </div>
 
 
+<!-- =========================
+     FOOTER
+     ========================= -->
+
 <footer>
 
   Real data sources:
-  USGS Earthquake Hazards Program +
-  NASA EONET
+  USGS Earthquake Hazards Program
+  and NASA EONET
 
   <br><br>
 
-  Data may have reporting or processing delays.
-  Always use official emergency authorities
-  for emergency decisions.
+  Data can have reporting or processing delays.
 
 </footer>
 
+
+<!-- =========================
+     LEAFLET
+     ========================= -->
 
 <script
   src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
@@ -494,6 +664,10 @@
 
 
 <script>
+
+/* =====================================================
+   WORLD MAP
+   ===================================================== */
 
 const map =
   L.map("map", {
@@ -504,20 +678,36 @@ const map =
   );
 
 
+/*
+   English-focused world map.
+
+   Esri World Street Map is used here
+   instead of the previous OpenStreetMap
+   tile layer.
+*/
+
 L.tileLayer(
-  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
   {
     maxZoom: 19,
 
     attribution:
-      "&copy; OpenStreetMap contributors"
+      "Tiles &copy; Esri"
   }
 ).addTo(map);
 
 
+/* =====================================================
+   DISASTER MARKER LAYER
+   ===================================================== */
+
 const disasterLayer =
   L.layerGroup().addTo(map);
 
+
+/* =====================================================
+   CLEAR MAP
+   ===================================================== */
 
 function clearMap() {
 
@@ -526,17 +716,9 @@ function clearMap() {
 }
 
 
-function escapeHTML(value) {
-
-  return String(value ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-
-}
-
+/* =====================================================
+   STATUS
+   ===================================================== */
 
 function setStatus(text) {
 
@@ -546,6 +728,10 @@ function setStatus(text) {
 
 }
 
+
+/* =====================================================
+   STATISTICS
+   ===================================================== */
 
 function setStats(
   earthquakes,
@@ -557,10 +743,12 @@ function setStats(
   ).textContent =
     earthquakes;
 
+
   document.getElementById(
     "disasterCount"
   ).textContent =
     disasters;
+
 
   document.getElementById(
     "totalCount"
@@ -570,51 +758,110 @@ function setStats(
 }
 
 
+/* =====================================================
+   HTML SAFETY
+   ===================================================== */
+
+function escapeHTML(value) {
+
+  return String(value ?? "")
+    .replaceAll(
+      "&",
+      "&amp;"
+    )
+    .replaceAll(
+      "<",
+      "&lt;"
+    )
+    .replaceAll(
+      ">",
+      "&gt;"
+    )
+    .replaceAll(
+      '"',
+      "&quot;"
+    )
+    .replaceAll(
+      "'",
+      "&#039;"
+    );
+
+}
+
+
+/* =====================================================
+   MARKER COLORS
+   ===================================================== */
+
 function getColor(type) {
 
   const t =
-    type.toLowerCase();
+    String(type)
+      .toLowerCase();
+
 
   if (
     t.includes("earthquake")
   ) {
+
     return "#ff4040";
+
   }
+
 
   if (
     t.includes("volcano")
   ) {
+
     return "#ff8b32";
+
   }
+
 
   if (
     t.includes("flood")
   ) {
+
     return "#3199ff";
+
   }
+
 
   if (
     t.includes("storm")
   ) {
+
     return "#a05cff";
+
   }
+
 
   if (
     t.includes("wildfire")
   ) {
+
     return "#ffd23f";
+
   }
+
 
   if (
     t.includes("landslide")
   ) {
+
     return "#9b7653";
+
   }
+
 
   return "#ffffff";
 
 }
 
+
+/* =====================================================
+   ADD MAP MARKER
+   ===================================================== */
 
 function addMarker(
   latitude,
@@ -630,15 +877,21 @@ function addMarker(
     latitude === null ||
     longitude === null
   ) {
+
     return;
+
   }
+
 
   if (
     isNaN(latitude) ||
     isNaN(longitude)
   ) {
+
     return;
+
   }
+
 
   const marker =
     L.circleMarker(
@@ -647,18 +900,20 @@ function addMarker(
         longitude
       ],
       {
+
         radius: 8,
 
         fillColor:
           getColor(type),
 
-        color: "#111",
+        color: "#111111",
 
         weight: 1,
 
         opacity: 1,
 
         fillOpacity: 0.85
+
       }
     );
 
@@ -666,26 +921,40 @@ function addMarker(
   marker.bindPopup(`
 
     <div class="popup-title">
+
       ${escapeHTML(title)}
+
     </div>
+
 
     <div class="popup-type">
+
       ${escapeHTML(type)}
+
     </div>
+
 
     <div>
+
       ${escapeHTML(details)}
+
     </div>
 
+
     <div class="popup-source">
+
       Source:
+
       <a
         href="${sourceURL}"
         target="_blank"
         rel="noopener noreferrer"
       >
+
         ${escapeHTML(source)}
+
       </a>
+
     </div>
 
   `);
@@ -698,13 +967,19 @@ function addMarker(
 }
 
 
+/* =====================================================
+   EARTHQUAKES
+   ===================================================== */
+
 async function loadEarthquakes() {
 
   clearMap();
 
+
   setStatus(
     "Loading real USGS earthquake data..."
   );
+
 
   try {
 
@@ -715,9 +990,11 @@ async function loadEarthquakes() {
 
 
     if (!response.ok) {
+
       throw new Error(
         "USGS request failed"
       );
+
     }
 
 
@@ -736,6 +1013,7 @@ async function loadEarthquakes() {
       const p =
         feature.properties;
 
+
       const coordinates =
         feature.geometry.coordinates;
 
@@ -743,8 +1021,10 @@ async function loadEarthquakes() {
       const longitude =
         coordinates[0];
 
+
       const latitude =
         coordinates[1];
+
 
       const depth =
         coordinates[2];
@@ -760,7 +1040,9 @@ async function loadEarthquakes() {
         p.time
           ? new Date(
               p.time
-            ).toLocaleString()
+            ).toLocaleString(
+              "en-US"
+            )
           : "Unknown";
 
 
@@ -808,6 +1090,7 @@ Time: ${time}`,
 
     console.error(error);
 
+
     setStatus(
       "Could not connect to USGS."
     );
@@ -817,11 +1100,16 @@ Time: ${time}`,
 }
 
 
+/* =====================================================
+   NASA EONET CATEGORY
+   ===================================================== */
+
 async function loadCategory(
   category
 ) {
 
   clearMap();
+
 
   setStatus(
     "Loading real NASA EONET data..."
@@ -839,9 +1127,11 @@ async function loadCategory(
 
 
     if (!response.ok) {
+
       throw new Error(
-        "NASA request failed"
+        "NASA EONET request failed"
       );
+
     }
 
 
@@ -860,6 +1150,7 @@ async function loadCategory(
       const p =
         feature.properties || {};
 
+
       const geometry =
         feature.geometry;
 
@@ -868,12 +1159,15 @@ async function loadCategory(
         !geometry ||
         geometry.type !== "Point"
       ) {
+
         continue;
+
       }
 
 
       const longitude =
         geometry.coordinates[0];
+
 
       const latitude =
         geometry.coordinates[1];
@@ -890,7 +1184,9 @@ async function loadCategory(
         p.date
           ? new Date(
               p.date
-            ).toLocaleString()
+            ).toLocaleString(
+              "en-US"
+            )
           : "Unknown";
 
 
@@ -936,6 +1232,7 @@ async function loadCategory(
 
     console.error(error);
 
+
     setStatus(
       "Could not connect to NASA EONET."
     );
@@ -945,9 +1242,14 @@ async function loadCategory(
 }
 
 
+/* =====================================================
+   ALL EVENTS
+   ===================================================== */
+
 async function loadAll() {
 
   clearMap();
+
 
   setStatus(
     "Loading real data from USGS and NASA..."
@@ -971,6 +1273,15 @@ async function loadAll() {
       );
 
 
+    if (!response.ok) {
+
+      throw new Error(
+        "USGS failed"
+      );
+
+    }
+
+
     const data =
       await response.json();
 
@@ -982,6 +1293,7 @@ async function loadAll() {
 
       const p =
         feature.properties;
+
 
       const coordinates =
         feature.geometry.coordinates;
@@ -1008,7 +1320,9 @@ Time: ${
           p.time
             ? new Date(
                 p.time
-              ).toLocaleString()
+              ).toLocaleString(
+                "en-US"
+              )
             : "Unknown"
         }`,
 
@@ -1048,6 +1362,15 @@ Time: ${
       );
 
 
+    if (!response.ok) {
+
+      throw new Error(
+        "NASA failed"
+      );
+
+    }
+
+
     const data =
       await response.json();
 
@@ -1060,6 +1383,7 @@ Time: ${
       const p =
         feature.properties || {};
 
+
       const geometry =
         feature.geometry;
 
@@ -1068,12 +1392,15 @@ Time: ${
         !geometry ||
         geometry.type !== "Point"
       ) {
+
         continue;
+
       }
 
 
       const longitude =
         geometry.coordinates[0];
+
 
       const latitude =
         geometry.coordinates[1];
@@ -1090,7 +1417,9 @@ Time: ${
         p.date
           ? new Date(
               p.date
-            ).toLocaleString()
+            ).toLocaleString(
+              "en-US"
+            )
           : "Unknown";
 
 
@@ -1138,22 +1467,24 @@ Time: ${
 
 
   setStatus(
-    `🌍 Live map: ${earthquakes + disasters} real events currently displayed.`
+    `🌍 Live map: ${
+      earthquakes + disasters
+    } real events currently displayed.`
   );
 
 }
 
 
-/* ==========================
-   START
-   ========================== */
+/* =====================================================
+   START THE TRACKER
+   ===================================================== */
 
 loadAll();
 
 
-/* ==========================
+/* =====================================================
    REFRESH EVERY 5 MINUTES
-   ========================== */
+   ===================================================== */
 
 setInterval(
   loadAll,
