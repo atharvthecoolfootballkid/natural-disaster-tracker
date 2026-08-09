@@ -1,11 +1,12 @@
 {
   "name": "Natural Disaster Tracker",
   "short_name": "Disaster Tracker",
-  "description": "Real-time natural disaster tracking",
+  "description": "Current natural disaster information and safety guidance",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#07111f",
   "theme_color": "#07111f",
+  "orientation": "portrait",
   "icons": [
     {
       "src": "logo.png",
